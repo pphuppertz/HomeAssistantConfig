@@ -1,17 +1,3 @@
-- id: doorbell_wrist_buzz
-  alias: Gong Button Press Alert
-  trigger:
-  - platform: webhook
-    webhook_id: voordeur_ping
-    allowed_methods:
-    - POST
-    - GET
-    local_only: true
-  action:
-  - action: notify.notify
-    data:
-      title: "Deurbel! \U0001F514"
-      message: Er staat iemand aan de voordeur.
 - id: '1788893247030'
   alias: Deurbel-alert
   description: ''
@@ -125,38 +111,6 @@
       value: 0
     action: input_number.set_value
   mode: single
-- id: '1791838698038'
-  alias: Auto laden stoppen
-  description: ''
-  triggers:
-  - trigger: time
-    at: 05:50:00
-    weekday:
-    - mon
-  conditions: []
-  actions:
-  - action: switch.turn_off
-    metadata: {}
-    target:
-      device_id: eef16a7240d6100d297e91dc5e18fa99
-    data: {}
-  mode: single
-- id: '1791927793848'
-  alias: Auto laden starten
-  description: ''
-  triggers:
-  - trigger: time
-    at: 02:00:00
-    weekday:
-    - mon
-  conditions: []
-  actions:
-  - action: switch.turn_on
-    metadata: {}
-    target:
-      device_id: eef16a7240d6100d297e91dc5e18fa99
-    data: {}
-  mode: single
 - id: '1794752820220'
   alias: Jazz cave verwarming uit bij stoppen script
   description: Stuurt direct Power_off naar de RM4 Mini zodra het thermostaat-script
@@ -241,64 +195,6 @@
     target:
       entity_id: script.woonkamer_thermostaat_v2
   mode: restart
-- id: '1798577152577'
-  alias: Sessy-start laden avond
-  description: Start het nachtelijk laadvenster
-  triggers:
-  - trigger: time
-    at: '22:00:00'
-  conditions:
-  - condition: numeric_state
-    entity_id: sensor.sessy_battery_state_of_charge
-    below: 98
-  actions:
-  - action: script.turn_on
-    metadata: {}
-    target:
-      entity_id: script.sessy_laden_vanuit_automation
-    data: {}
-  mode: single
-- id: '1798577988117'
-  alias: Sessy-NOM ochtend
-  description: Stopt laden indien nog actief, en schakelt over naar NOM
-  triggers:
-  - trigger: time
-    at: 05:00:00
-  actions:
-  - action: script.turn_on
-    target:
-      entity_id: script.sessy_nul_op_de_meter
-    data: {}
-  mode: single
-- id: '1798578693523'
-  alias: Sessy-start laden overdag
-  description: Start het dagelijks laadvenster
-  triggers:
-  - trigger: time
-    at: '10:00:00'
-  conditions:
-  - condition: numeric_state
-    entity_id: sensor.sessy_battery_state_of_charge
-    below: 98
-  actions:
-  - action: script.turn_on
-    metadata: {}
-    target:
-      entity_id: script.sessy_laden_vanuit_automation
-    data: {}
-  mode: single
-- id: '1798578752930'
-  alias: Sessy-NOM middag
-  description: Stopt laden indien nog actief, en schakelt over naar NOM
-  triggers:
-  - trigger: time
-    at: '17:00:00'
-  actions:
-  - action: script.turn_on
-    target:
-      entity_id: script.sessy_nul_op_de_meter
-    data: {}
-  mode: single
 - id: '1798641397608'
   alias: Sturen op voordeeluren
   description: Stopt met opladen batterij en auto, en met verwarmen doucheboiler

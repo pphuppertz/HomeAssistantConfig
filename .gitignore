@@ -1,0 +1,25 @@
+# Databases & Logs (heavy and constantly changing)
+*.db
+*.db-shm
+*.db-wal
+*.log
+*.log.*
+OZW_Log.txt
+
+# Secrets & Authentication Tokens (NEVER commit these)
+secrets.yaml
+.storage/
+.cloud/
+.google.token
+*.pem
+*.key
+known_devices.yaml
+
+# Backups, Caches & Temp Files
+*.bak
+*.backup
+backups/
+tts/
+deps/
+__pycache__/
+.ha_run.lock

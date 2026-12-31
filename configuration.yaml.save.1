@@ -1,0 +1,173 @@
+
+# Loads default set of integrations. Do not remove.
+default_config:
+# Load frontend themes from the themes folder
+frontend:
+  themes: !include_dir_merge_named themes
+
+automation: !include automations.yaml
+script: !include scripts.yaml
+scene: !include scenes.yaml
+
+logger:
+  default: warning
+  logs:
+    custom_components.stellantis_vehicles: info
+
+# patch to prevent the Sessy integration from filling my logbook with entries 
+# telling me that this sensor changed state
+logbook:
+  exclude:
+    entities:
+      - number.sessy_battery_power_setpoint
+
+recorder:
+  exclude:
+    entities:
+      - number.sessy_battery_power_setpoint
+# end patch
+
+template:
+  - trigger:
+      - platform: event
+        event_type: call_service
+        event_data:
+          domain: script
+    sensor:
+      - name: "AC Mode JazzCave"
+        state: >
+          {% set cmd = trigger.event.data.service | default('') %}
+          {% if cmd.startswith('ac_jazzcave_') %}
+            {% if cmd == 'ac_jazzcave_power_off' %}
+              Off
+            {% elif 'cool' in cmd %}
+              Cooling
+            {% elif 'heat' in cmd %}
+              Heating
+            {% else %}
+              Unknown
+            {% endif %}
+          {% endif %}
+
+      - name: "AC Setpoint JazzCave"
+        state: >
+          {% set cmd = trigger.event.data.service | default('') %}
+          {% if cmd.startswith('ac_jazzcave_') %}
+            {% set parts = cmd.split('_') %}
+            {% for p in parts %}
+              {% if p|int(0) > 0 %}
+                {{ p }} °C
+              {% endif %}
+            {% endfor %}
+          {% else %}
+            Unknown
+          {% endif %}
+      - name: "AC Last Command JazzCave"
+        state: >
+          {% set cmd = trigger.event.data.service | default('') %}
+          {% if cmd.startswith('ac_jazzcave_') %}
+            {% set parts = cmd.split('_')[2:] %}
+            {{ parts | join('_') }}
+          {% else %}
+            Unknown
+          {% endif %}
+
+  - sensor:
+      - name: "Solar Daily Energy Clean"
+        unit_of_measurement: kWh
+        device_class: energy
+        state_class: total_increasing
+        state: >
+          {% set raw = states('sensor.hoymiles_station_huppertz_3466lx_24_daily_energy') | float(0) %}
+          {% set prev = states('sensor.solar_daily_energy_clean') | float(0) %}
+
+          {% if raw < prev %}
+            {{ prev }}
+          {% else %}
+            {{ raw }}
+          {% endif %}
+
+  - sensor:
+      - name: "PV Today"
+        unit_of_measurement: "kWh"
+        state: "{{ states('input_number.pv_daily_energy')|float | round(2) }}"
+
+      - name: "HomeAssistant Today"
+        unit_of_measurement: "kWh"
+        state: "{{ states('input_number.homeassistant_daily_energy')|float | round(3) }}"
+
+  - trigger:
+      - platform: event
+        event_type: call_service
+        event_data:
+          domain: script
+    sensor:
+      - name: "AC Mode Woonkamer"
+        state: >
+          {% set cmd = trigger.event.data.service | default('') %}
+          {% if cmd.startswith('ac_livingroom_') %}
+            {% if 'power_off' in cmd %}
+              Off
+            {% elif 'cool' in cmd %}
+              Cooling
+            {% elif 'heat' in cmd %}
+              Heating
+            {% else %}
+              Unknown
+            {% endif %}
+          {% endif %}
+      - name: "AC Setpoint Woonkamer"
+        state: >
+          {% set cmd = trigger.event.data.service | default('') %}
+          {% if cmd.startswith('ac_livingroom_') %}
+            {% set parts = cmd.split('_') %}
+            {% for p in parts %}
+              {% if p|int(0) > 0 %}
+                {{ p }} °C
+              {% endif %}
+            {% endfor %}
+          {% else %}
+            Unknown
+          {% endif %}
+      - name: "AC Last Command Woonkamer"
+        state: >
+          {% set cmd = trigger.event.data.service | default('') %}
+          {% if cmd.startswith('ac_livingroom_') %}
+            {% set parts = cmd.split('_')[2:] %}
+            {{ parts | join('_') }}
+          {% else %}
+            Unknown
+          {% endif %}
+  - sensor:
+    - name: "Huishoudelijk verbruik"
+      unit_of_measurement: "W"
+      state_class: measurement
+      device_class: power
+      state: >
+        {% set pv = states('sensor.sessy_battery_renewable_energy_phase_1_power') | float(0) %}
+        {% set import = states('sensor.p1_electricity_meter_total_consuming_power') | float(0) %}
+        {% set export = states('sensor.p1_electricity_meter_total_producing_power') | float(0) %}
+        {% set sessy_discharge = states('sensor.sessy_battery_discharge_power') | float(0) %}
+        {% set sessy_charge = states('sensor.sessy_battery_charge_power') | float(0) %}
+        {{ pv + import + sessy_discharge - export - sessy_charge }}
+
+sensor:
+  - platform: integration
+    source: sensor.huishoudelijk_verbruik
+    name: "Huishoudelijk verbruik dag"
+    unit_prefix: k
+    round: 2
+
+  - platform: integration
+    source: sensor.sessy_battery_renewable_energy_phase_1_power
+    name: "PV Opbrengst dag"
+    unit_prefix: k
+    round: 2
+
+  - platform: rest
+    name: "ENTSO-E Day-Ahead Price"
+    resource: "https://transparency.entsoe.eu/api?securityToken=622cba0f-d133-43c9-ba48-34a628d01620&documentType=A44&in_Domain=10YNL----------L&out_Domain=10YNL----------L"
+    value_template: >
+      {% set data = value_json['TimeSeries'][0]['Period'][0]['Point'][0]['price.amount'] %}
+      {{ (data | float) / 1000 }}
+    unit_of_measurement: "€/kWh"

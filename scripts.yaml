@@ -1,0 +1,663 @@
+ac_jazzcave_power_off:
+  alias: AC Power Off
+  sequence:
+  - service: remote.send_command
+    target:
+      entity_id: remote.rm4_mini
+    data:
+      device: 0
+      command: power_off
+ac_jazzcave_fan_half:
+  alias: AC Fan Half
+  sequence:
+  - service: remote.send_command
+    target:
+      entity_id: remote.rm4_mini
+    data:
+      device: 0
+      command: Fan_half_speed
+ac_jazzcave_fan_full:
+  alias: AC Fan Full
+  sequence:
+  - service: remote.send_command
+    target:
+      entity_id: remote.rm4_mini
+    data:
+      device: 0
+      command: Fan_full_speed
+ac_jazzcave_cool_22_eco:
+  alias: AC Cool 22 Eco
+  sequence:
+  - service: remote.send_command
+    target:
+      entity_id: remote.rm4_mini
+    data:
+      device: 0
+      command: Cool_22_eco
+ac_jazzcave_cool_22:
+  alias: AC Cool 22
+  sequence:
+  - service: remote.send_command
+    target:
+      entity_id: remote.rm4_mini
+    data:
+      device: 0
+      command: Cool_22
+ac_jazzcave_cool_22_high:
+  alias: AC Cool 22 High
+  sequence:
+  - service: remote.send_command
+    target:
+      entity_id: remote.rm4_mini
+    data:
+      device: 0
+      command: Cool_22_high
+ac_jazzcave_cool_24_eco:
+  alias: AC Cool 24 Eco
+  sequence:
+  - service: remote.send_command
+    target:
+      entity_id: remote.rm4_mini
+    data:
+      device: 0
+      command: Cool_24_eco
+ac_jazzcave_cool_24:
+  alias: AC Cool 24
+  sequence:
+  - service: remote.send_command
+    target:
+      entity_id: remote.rm4_mini
+    data:
+      device: 0
+      command: Cool_24
+ac_jazzcave_cool_26_eco:
+  alias: AC Cool 26 Eco
+  sequence:
+  - service: remote.send_command
+    target:
+      entity_id: remote.rm4_mini
+    data:
+      device: 0
+      command: Cool_26_eco
+ac_jazzcave_cool_20_eco:
+  alias: AC Cool 20 Eco
+  sequence:
+  - service: remote.send_command
+    target:
+      entity_id: remote.rm4_mini
+    data:
+      device: 0
+      command: Cool_20_eco
+ac_jazzcave_cool_18_eco:
+  alias: AC Cool 18 Eco
+  sequence:
+  - service: remote.send_command
+    target:
+      entity_id: remote.rm4_mini
+    data:
+      device: 0
+      command: Cool_18_eco
+ac_jazzcave_heat_20_eco:
+  alias: AC Heat 20 Eco
+  sequence:
+  - service: remote.send_command
+    target:
+      entity_id: remote.rm4_mini
+    data:
+      device: 0
+      command: Heat_20_eco
+ac_jazzcave_heat_22_eco:
+  alias: AC Heat 22 eco
+  sequence:
+  - service: remote.send_command
+    target:
+      entity_id: remote.rm4_mini
+    data:
+      device: 0
+      command: Heat_22_eco
+ac_jazzcave_heat_22:
+  alias: AC Heat 22
+  sequence:
+  - service: remote.send_command
+    target:
+      entity_id: remote.rm4_mini
+    data:
+      device: 0
+      command: Heat_22
+ac_jazzcave_heat_22_high:
+  alias: AC Heat 22 High
+  sequence:
+  - service: remote.send_command
+    target:
+      entity_id: remote.rm4_mini
+    data:
+      device: 0
+      command: Heat_22_high
+ac_livingroom_power_off:
+  alias: AC Woonkamer Power Off
+  sequence:
+  - target:
+      entity_id: remote.rm4_mini_woonkamer
+    data:
+      device: 0
+      command: Power_off
+    action: remote.send_command
+ac_livingroom_heat_18_eco:
+  alias: AC Woonkamer Heat 18 Eco
+  sequence:
+  - service: remote.send_command
+    target:
+      entity_id: remote.rm4_mini_woonkamer
+    data:
+      device: 0
+      command: Heat_18_eco
+ac_livingroom_heat_22_eco:
+  alias: AC Woonkamer Heat 22 Eco
+  sequence:
+  - service: remote.send_command
+    target:
+      entity_id: remote.rm4_mini_woonkamer
+    data:
+      device: 0
+      command: Heat_22_eco
+ac_livingroom_heat_23_eco:
+  alias: AC Woonkamer Heat 23 Eco
+  sequence:
+  - service: remote.send_command
+    target:
+      entity_id: remote.rm4_mini_woonkamer
+    data:
+      device: 0
+      command: Heat_23_eco
+ac_livingroom_heat_23:
+  alias: AC Woonkamer Heat 23
+  sequence:
+  - service: remote.send_command
+    target:
+      entity_id: remote.rm4_mini_woonkamer
+    data:
+      device: 0
+      command: Heat_23
+ac_livingroom_cool_23_eco:
+  alias: AC Woonkamer cool 23 Eco
+  sequence:
+  - service: remote.send_command
+    target:
+      entity_id: remote.rm4_mini_woonkamer
+    data:
+      device: 0
+      command: Cool_23_eco
+ac_livingroom_cool_24_eco:
+  alias: AC Woonkamer cool 24 Eco
+  sequence:
+  - service: remote.send_command
+    target:
+      entity_id: remote.rm4_mini_woonkamer
+    data:
+      device: 0
+      command: Cool_24_eco
+ac_livingroom_cool_25_eco:
+  alias: AC Woonkamer cool 25 Eco
+  sequence:
+  - service: remote.send_command
+    target:
+      entity_id: remote.rm4_mini_woonkamer
+    data:
+      device: 0
+      command: Cool_25_eco
+ac_livingroom_fan_half:
+  alias: AC Woonkamer Fan Half
+  sequence:
+  - target:
+      entity_id: remote.rm4_mini_woonkamer
+    data:
+      device: 0
+      command: Fan_half
+    action: remote.send_command
+ac_livingroom_fan_full:
+  alias: AC Woonkamer Fan Full
+  sequence:
+  - target:
+      entity_id: remote.rm4_mini_woonkamer
+    data:
+      device: 0
+      command: Fan_full
+    action: remote.send_command
+auto_ad_hoc_laden_inplannen:
+  alias: 'Auto: Ad-hoc laden plannen'
+  description: Plan handmatig een laadvenster in voor de auto-tractiebatterij. Stopt
+    zodra de stoptijd is bereikt.
+  icon: mdi:car-battery
+  fields:
+    start_time:
+      name: Starttijd
+      description: Tijdstip waarop de auto moet beginnen met laden (bijv. 02:00:00)
+      required: true
+      selector:
+        time: {}
+      default: 02:00:00
+    stop_time:
+      name: Stoptijd
+      description: Tijdstip waarop het laden van de auto moet stoppen (bijv. 05:00:00)
+      required: true
+      selector:
+        time: {}
+      default: 05:00:00
+  sequence:
+  - alias: Log handmatige invoerwaarden
+    action: system_log.write
+    data:
+      message: '[Auto Ad-hoc] Script handmatig gestart. Invoertijden: Start om {{
+        start_time }}, Stop om {{ stop_time }}.
+
+        '
+      level: info
+      logger: homeassistant.components.script.auto_ad_hoc_laden_inplannen
+  - alias: Wacht tot starttijd
+    wait_for_trigger:
+    - at: '{{ start_time }}'
+      trigger: time
+  - alias: Start laden
+    action: switch.turn_on
+    target:
+      entity_id: switch.autolader
+  - alias: Wacht tot stoptijd
+    wait_for_trigger:
+    - at: '{{ stop_time }}'
+      trigger: time
+    timeout: '6:00:00'
+  - alias: Stop laden
+    action: switch.turn_off
+    target:
+      entity_id: switch.autolader
+  - alias: Zet Sessy strategie terug op eco
+    action: select.select_option
+    target:
+      entity_id: select.sessy_battery_power_strategy
+    data:
+      option: eco
+  mode: parallel
+  max: 10
+ac_woonkamer_night_mode:
+  alias: AC Woonkamer Night Mode
+  sequence:
+  - target:
+      entity_id: remote.rm4_mini_woonkamer
+    data:
+      device: 0
+      command: Night_mode
+    action: remote.send_command
+sessy_ad_hoc_laden_plannen:
+  alias: 'Sessy: Ad-hoc laden plannen'
+  description: Plan handmatig een laadvenster in voor de Sessy. Stopt zodra de Sessy
+    is opgeladen of de stoptijd is bereikt.
+  icon: mdi:car-battery
+  fields:
+    start_time:
+      name: Starttijd
+      description: Tijdstip waarop de Sessy moet beginnen met laden (bijv. 02:00:00)
+      required: true
+      selector:
+        time: {}
+      default: 02:00:00
+    stop_time:
+      name: Stoptijd
+      description: Tijdstip waarop het laden van de Sessy moet stoppen (bijv. 05:00:00)
+      required: true
+      selector:
+        time: {}
+      default: 05:00:00
+    charge_power:
+      name: Laadvermogen (Watts)
+      description: Hoe snel de batterij moet laden. Vul dit in als een POSITIEF getal
+        (bijv. 2200).
+      required: true
+      selector:
+        number:
+          min: 500
+          max: 2200
+          step: 100
+          unit_of_measurement: W
+      default: 2200
+  sequence:
+  - alias: Log handmatige invoerwaarden
+    action: system_log.write
+    data:
+      message: '[Sessy Ad-hoc] Script handmatig gestart. Invoertijden: Start om {{
+        start_time }}, Stop om {{ stop_time }}, vermogen: {{ charge_power | int *
+        -1 }}
+
+        '
+      level: info
+      logger: homeassistant.components.script.sessy_ad_hoc_laden_inplannen
+  - alias: Wacht tot starttijd
+    wait_for_trigger:
+    - at: '{{ start_time | default(''02:00:00'') }}'
+      trigger: time
+  - alias: Zet strategie op API
+    action: select.select_option
+    target:
+      entity_id: select.sessy_battery_power_strategy
+    data:
+      option: api
+  - delay: 00:00:05
+  - alias: Stuur laadvermogen (negatief)
+    action: number.set_value
+    target:
+      entity_id: number.sessy_battery_power_setpoint
+    data:
+      value: '{{ charge_power | int * -1 }}'
+  - alias: Wacht tot stoptijd of batterij vol is
+    wait_for_trigger:
+    - at: '{{ stop_time | default(''05:00:00'') }}'
+      trigger: time
+    - entity_id: sensor.sessy_battery_state_of_charge
+      above: 98
+      trigger: numeric_state
+    timeout: '4:00:00'
+  - alias: Zet laadvermogen op 0
+    action: number.set_value
+    target:
+      entity_id: number.sessy_battery_power_setpoint
+    data:
+      value: 0
+  - delay: 00:00:02
+  - alias: Zet Sessy strategie terug op eco
+    action: select.select_option
+    target:
+      entity_id: select.sessy_battery_power_strategy
+    data:
+      option: eco
+  mode: parallel
+  max: 10
+jazz_cave_thermostaat:
+  alias: Jazz cave-thermostaat
+  description: Houd de Jazz Cave tussen een minimum- en maximum temperatuur
+  icon: mdi:heat-pump-outline
+  fields:
+    min_temp:
+      name: Minimum temperatuur
+      description: De temperatuur waarbij de verwarming moet inschakelen
+      required: true
+      selector:
+        number: {}
+      default: '16.5'
+    max_temp:
+      name: Maximum temperatuur
+      description: De temperatuur waarbij de verwarming moet uitschakelen
+      required: true
+      selector:
+        number: {}
+      default: '17.5'
+  sequence:
+  - alias: Log handmatige invoerwaarden
+    action: system_log.write
+    data:
+      message: '[Jazz cave thermostaat Ad-hoc] Script handmatig gestart. Temperatuur:
+        Minimum {{ min_temp }}, Maximum {{ max_temp }}.
+
+        '
+      level: info
+      logger: homeassistant.components.script.jazz_cave_thermostaat
+  - alias: Thermostaat loop
+    repeat:
+      while:
+      - condition: template
+        value_template: '{{ true }}'
+      sequence:
+      - if:
+        - condition: template
+          value_template: '{{ states("sensor.rm4_mini_temperatuur") | float is ge(min_temp
+            | float) }}'
+        then:
+        - alias: Wacht tot temperatuur onder minimum zakt
+          wait_for_trigger:
+          - trigger: template
+            value_template: '{{ states("sensor.rm4_mini_temperatuur") | float is lt(min_temp
+              | float) }}'
+      - alias: Verwarming aan
+        action: remote.send_command
+        target:
+          entity_id: remote.rm4_mini
+        data:
+          device: 0
+          command: Heat_24_high
+      - if:
+        - condition: template
+          value_template: '{{ states("sensor.rm4_mini_temperatuur") | float is le(max_temp
+            | float) }}'
+        then:
+        - alias: Wacht tot temperatuur boven maximum stijgt
+          wait_for_trigger:
+          - trigger: template
+            value_template: '{{ states("sensor.rm4_mini_temperatuur") | float is gt(max_temp
+              | float) }}'
+      - alias: Verwarming uit
+        action: remote.send_command
+        target:
+          entity_id: remote.rm4_mini
+        data:
+          device: 0
+          command: power_off
+  mode: single
+jazz_cave_thermostaat_uit:
+  alias: Jazz cave-thermostaat uit
+  description: Stopt het thermostaat-script en schakelt de verwarming direct uit
+  icon: mdi:heat-pump-off-outline
+  sequence:
+  - alias: Stop thermostaat loop
+    action: script.turn_off
+    target:
+      entity_id: script.jazz_cave_thermostaat
+  - alias: Verwarming direct uit
+    action: remote.send_command
+    target:
+      entity_id: remote.rm4_mini
+    data:
+      device: 0
+      command: power_off
+  mode: single
+jazz_cave_thermostaat_v2:
+  alias: Jazz cave-thermostaat v2
+  description: Houd de Jazz Cave rond een geconfigureerd setpoint
+  icon: mdi:heat-pump-outline
+  sequence:
+  - variables:
+      setpoint: '{{ states(''input_number.jazz_cave_thermostaat_setpoint'') | float
+        }}
+
+        '
+      min_temp: '{{ setpoint - 0.3 }}
+
+        '
+      max_temp: '{{ setpoint + 0.5 }}
+
+        '
+  - alias: Log parameters
+    action: system_log.write
+    data:
+      message: '[Jazz cave thermostaat Ad-hoc] Script gestart. Set point: ''{{ setpoint
+        }}'', Minimum ''{{ min_temp }}'', Maximum {{ max_temp }}.
+
+        '
+      level: info
+      logger: homeassistant.components.script.jazz_cave_thermostaat
+  - alias: Thermostaat loop
+    repeat:
+      while:
+      - condition: template
+        value_template: '{{ true }}'
+      sequence:
+      - if:
+        - condition: template
+          value_template: '{{ states("sensor.rm4_mini_temperatuur") | float is ge(min_temp
+            | float) }}'
+        then:
+        - alias: Wacht tot temperatuur onder minimum zakt
+          wait_for_trigger:
+          - trigger: template
+            value_template: '{{ states("sensor.rm4_mini_temperatuur") | float is lt(min_temp
+              | float) }}'
+      - alias: Verwarming aan
+        action: remote.send_command
+        target:
+          entity_id: remote.rm4_mini
+        data:
+          device: 0
+          command: Heat_24_high
+      - if:
+        - condition: template
+          value_template: '{{ states("sensor.rm4_mini_temperatuur") | float is le(max_temp
+            | float) }}'
+        then:
+        - alias: Wacht tot temperatuur boven maximum stijgt
+          wait_for_trigger:
+          - trigger: template
+            value_template: '{{ states("sensor.rm4_mini_temperatuur") | float is gt(max_temp
+              | float) }}'
+      - alias: Verwarming uit
+        action: remote.send_command
+        target:
+          entity_id: remote.rm4_mini
+        data:
+          device: 0
+          command: power_off
+  mode: single
+woonkamer_thermostaat_v2:
+  alias: Woonkamer-thermostaat v2
+  description: Houd de woonkamer rond een geconfigureerd setpoint
+  icon: mdi:heat-pump-outline
+  sequence:
+  - variables:
+      setpoint: '{{ states(''input_number.woonkamerthermostaat_setpoint'') | float
+        }}
+
+        '
+      min_temp: '{{ setpoint - 0.3 }}
+
+        '
+      max_temp: '{{ setpoint + 0.5 }}
+
+        '
+  - alias: Log parameters
+    action: system_log.write
+    data:
+      message: '[Woonkamerthermostaat Ad-hoc] Script gestart. Set point: ''{{ setpoint
+        }}'', Minimum ''{{ min_temp }}'', Maximum {{ max_temp }}.
+
+        '
+      level: info
+      logger: homeassistant.components.script.woonkamer_thermostaatmostaat
+  - alias: Thermostaat loop
+    repeat:
+      while:
+      - condition: template
+        value_template: '{{ true }}'
+      sequence:
+      - if:
+        - condition: template
+          value_template: '{{ states("sensor.rm4_mini_woonkamer_temperatuur") | float
+            is ge(min_temp | float) }}'
+        then:
+        - alias: Wacht tot temperatuur onder minimum zakt
+          wait_for_trigger:
+          - trigger: template
+            value_template: '{{ states("sensor.rm4_mini_woonkamer_temperatuur") |
+              float is lt(min_temp | float) }}'
+      - alias: Verwarming aan
+        action: remote.send_command
+        target:
+          entity_id: remote.rm4_mini_woonkamer
+        data:
+          device: 0
+          command: Heat_24_high_2d
+      - if:
+        - condition: template
+          value_template: '{{ states("sensor.rm4_mini_woonkamer_temperatuur") | float
+            is le(max_temp | float) }}'
+        then:
+        - alias: Wacht tot temperatuur boven maximum stijgt
+          wait_for_trigger:
+          - trigger: template
+            value_template: '{{ states("sensor.rm4_mini_woonkamer_temperatuur") |
+              float is gt(max_temp | float) }}'
+      - alias: Verwarming uit
+        action: remote.send_command
+        target:
+          entity_id: remote.rm4_mini_woonkamer
+        data:
+          device: 0
+          command: Power_off
+  mode: single
+sessy_laden_onderbreken:
+  alias: 'Sessy: strategie IDLE'
+  description: Schakelt de Sessy tijdelijk uit
+  icon: mdi:car-battery
+  sequence:
+  - alias: Zet strategie op IDLE
+    action: select.select_option
+    target:
+      entity_id: select.sessy_battery_power_strategy
+    data:
+      option: idle
+sessy_strategie_eco:
+  alias: Voordeeluren eind
+  description: Zet de Sessy op nul-op-de-meter
+  icon: mdi:car-battery
+  sequence:
+  - alias: Stop laden PHEV
+    action: switch.turn_off
+    target:
+      entity_id: switch.autolader
+  - delay: 5
+  - alias: Zet strategie op NOM
+    action: select.select_option
+    target:
+      entity_id: select.sessy_battery_power_strategy
+    data:
+      option: nom
+  mode: single
+sessy_laden_vanuit_automation:
+  alias: Start voordeeluren
+  description: Laadt de Sessy en de auto (indien aangesloten) met standaardwaarden.
+  icon: mdi:car-battery
+  sequence:
+  - alias: Zet strategie op API
+    action: select.select_option
+    target:
+      entity_id: select.sessy_battery_power_strategy
+    data:
+      option: api
+  - delay: 00:00:05
+  - alias: Stuur laadvermogen (negatief)
+    action: number.set_value
+    target:
+      entity_id: number.sessy_battery_power_setpoint
+    data:
+      value: '{{ -1 * (states(''input_number.sessy_laadstroom'') | float(0)) }}'
+  - delay: 5
+  - alias: Start laden PHEV
+    action: switch.turn_on
+    target:
+      entity_id: switch.autolader
+  mode: single
+sessy_nul_op_de_meter:
+  alias: 'Sessy: Nul op de meter'
+  description: Zet de Sessy op nul-op-de-meter om tijdens het dure venster mee te
+    doen
+  icon: mdi:car-battery
+  sequence:
+  - alias: Zet laadvermogen op 0
+    action: number.set_value
+    target:
+      entity_id: number.sessy_battery_power_setpoint
+    data:
+      value: 0
+  - delay: 00:00:05
+  - alias: Zet Sessy strategie terug op eco
+    action: select.select_option
+    target:
+      entity_id: select.sessy_battery_power_strategy
+    data:
+      option: nom
+  mode: single

@@ -1,0 +1,91 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "data": {
+          "username": "[%key:common::config_flow::data::username%]",
+          "password": "[%key:common::config_flow::data::password%]",
+          "host": "[%key:common::config_flow::data::host%]"
+        }
+      },
+      "zeroconf": {
+        "data": {
+          "username": "[%key:common::config_flow::data::username%]",
+          "password": "[%key:common::config_flow::data::password%]",
+          "host": "[%key:common::config_flow::data::host%]"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "[%key:common::config_flow::error::cannot_connect%]",
+      "invalid_auth": "[%key:common::config_flow::error::invalid_auth%]",
+      "unknown": "[%key:common::config_flow::error::unknown%]"
+    },
+    "abort": {
+      "already_configured": "[%key:common::config_flow::abort::already_configured%]"
+    },
+    "flow_title": "{name}"
+  },
+  "options": {
+    "step": {
+      "init": {
+        "description": "How often to poll Sessy for new data",
+        "data":{
+          "scan_interval": "Scan interval"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor":{
+      "battery_system_state":{
+        "state":{
+          "running_safe": "Running safe",
+          "standby": "Standby",
+          "waiting_for_safe_situation": "Waiting for safe situation",
+          "waiting_in_safe_situation": "Waiting in safe situation",
+          "wait_for_peripherals": "Waiting for peripherals",
+          "error": "Error",
+          "init": "Initializing",
+          "override_overfrequency": "Override: Over frequency",
+          "override_underfrequency": "Override: Under frequency",
+          "disconnect": "Disconnect",
+          "reconnect":"Reconnect",
+          "battery_empty_or_full": "Battery full/empty",
+          "battery_full": "Battery full",
+          "battery_empty": "Battery empty",
+          "override_battery_undervoltage": "Override: Battery undervoltage"
+        }
+      },
+      "p1_state":{
+        "state":{
+          "not_connected": "Not connected",
+          "datavalidity_err": "Data validity error",
+          "version_err": "Version error",
+          "parse_err": "Parse error",
+          "ok": "OK"
+        }
+      },
+      "modbus_state":{
+        "state":{
+          "disabled": "Disabled",
+          "error": "Error",
+          "ok": "OK",
+          "unsupported": "Unsupported"
+        }
+      }
+    },
+    "select":{
+      "battery_strategy":{
+        "state":{
+          "api": "API",
+          "nom": "Null on the meter",
+          "roi": "Dynamic",
+          "idle": "Idle",
+          "eco": "Eco",
+          "sessy_connect": "SessyConnect"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,338 @@
+- id: doorbell_wrist_buzz
+  alias: Gong Button Press Alert
+  trigger:
+  - platform: webhook
+    webhook_id: voordeur_ping
+    allowed_methods:
+    - POST
+    - GET
+    local_only: true
+  action:
+  - action: notify.notify
+    data:
+      title: "Deurbel! \U0001F514"
+      message: Er staat iemand aan de voordeur.
+- id: '1788893247030'
+  alias: Deurbel-alert
+  description: ''
+  triggers:
+  - trigger: template
+    value_template: '{{ ''Voordeur bel'' in states(''sensor.telefoon_peter_last_notification'')
+      }}'
+  conditions: []
+  actions: []
+  mode: single
+- id: '1789415195670'
+  alias: kattenbak_last_event
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id: sensor.kattenbak_usage
+  conditions: []
+  actions:
+  - action: input_text.set_value
+    metadata: {}
+    target:
+      entity_id: input_text.kattenbak_last_event
+    data:
+      value: '{{ states(''sensor.kattenbak_event'') }}'
+  - action: input_datetime.set_datetime
+    metadata: {}
+    target:
+      entity_id: input_datetime.kattenbak_last_event_time
+    data:
+      datetime: '{{ now() }}'
+  mode: single
+- id: '1790772719801'
+  alias: Daily accumulators
+  description: ''
+  triggers:
+  - minutes: /1
+    trigger: time_pattern
+  actions:
+  - target:
+      entity_id: input_number.car_charger_daily_energy
+    data:
+      value: "{{ states('input_number.car_charger_daily_energy')|float +\n       (states('sensor.autolader_vermogen')|float
+        / 60000) }}\n"
+    action: input_number.set_value
+  - target:
+      entity_id: input_number.pv_daily_energy
+    data:
+      value: "{{ states('input_number.pv_daily_energy')|float +\n   (states('sensor.sessy_battery_renewable_energy_phase_1_power')|float
+        / 60000) }}\n"
+    action: input_number.set_value
+  - target:
+      entity_id: input_number.homeassistant_daily_energy
+    data:
+      value: "{{ states('input_number.homeassistant_daily_energy')|float +\n   (states('sensor.home_assistant_vermogen')|float
+        / 60000) }}\n"
+    action: input_number.set_value
+  - target:
+      entity_id: input_number.kitchen_boiler_daily_energy
+    data:
+      value: "{{ states('input_number.kitchen_boiler_daily_energy')|float +\n   (states('sensor.boiler_vermogen')|float
+        / 60000) }}\n"
+    action: input_number.set_value
+  - target:
+      entity_id: input_number.media_center_daily_energy
+    data:
+      value: "{{ states('input_number.homeassistant_daily_energy')|float +\n   (states('sensor.muziek_vermogen')|float
+        / 60000) }}\n"
+    action: input_number.set_value
+  - target:
+      entity_id: input_number.dining_table_daily_energy
+    data:
+      value: "{{ states('input_number.dining_table_daily_energy')|float +\n   (states('sensor.stekkerblok_eetkamer_vermogen')|float
+        / 60000) }}\n"
+    action: input_number.set_value
+  mode: single
+- id: '1790772827408'
+  alias: Energy daily resets
+  description: ''
+  triggers:
+  - at: 00:00:00
+    trigger: time
+  actions:
+  - target:
+      entity_id: input_number.car_charger_daily_energy
+    data:
+      value: 0
+    action: input_number.set_value
+  - target:
+      entity_id: input_number.pv_daily_energy
+    data:
+      value: 0
+    action: input_number.set_value
+  - target:
+      entity_id: input_number.kitchen_boiler_daily_energy
+    data:
+      value: 0
+    action: input_number.set_value
+  - target:
+      entity_id: input_number.media_center_daily_energy
+    data:
+      value: 0
+    action: input_number.set_value
+  - target:
+      entity_id: input_number.dining_table_daily_energy
+    data:
+      value: 0
+    action: input_number.set_value
+  - target:
+      entity_id: input_number.homeassistant_daily_energy
+    data:
+      value: 0
+    action: input_number.set_value
+  mode: single
+- id: '1791838698038'
+  alias: Auto laden stoppen
+  description: ''
+  triggers:
+  - trigger: time
+    at: 05:50:00
+    weekday:
+    - mon
+  conditions: []
+  actions:
+  - action: switch.turn_off
+    metadata: {}
+    target:
+      device_id: eef16a7240d6100d297e91dc5e18fa99
+    data: {}
+  mode: single
+- id: '1791927793848'
+  alias: Auto laden starten
+  description: ''
+  triggers:
+  - trigger: time
+    at: 02:00:00
+    weekday:
+    - mon
+  conditions: []
+  actions:
+  - action: switch.turn_on
+    metadata: {}
+    target:
+      device_id: eef16a7240d6100d297e91dc5e18fa99
+    data: {}
+  mode: single
+- id: '1794752820220'
+  alias: Jazz cave verwarming uit bij stoppen script
+  description: Stuurt direct Power_off naar de RM4 Mini zodra het thermostaat-script
+    stopt
+  triggers:
+  - trigger: state
+    entity_id: script.jazz_cave_thermostaat_v2
+    from: 'on'
+    to: 'off'
+  actions:
+  - action: remote.send_command
+    target:
+      entity_id: remote.rm4_mini
+    data:
+      device: 0
+      command: power_off
+  mode: single
+- id: '1794844706106'
+  alias: Woonkamer verwarming uit bij stoppen script
+  description: Stuurt direct Power_off naar de RM4 Mini in de woonkamer zodra het
+    thermostaat-script stopt
+  triggers:
+  - trigger: state
+    entity_id: script.woonkamer_thermostaat_v2
+    from: 'on'
+    to: 'off'
+  actions:
+  - action: remote.send_command
+    target:
+      entity_id: remote.rm4_woonkamer_mini
+    data:
+      device: 0
+      command: power_off
+  mode: single
+- id: '1794945478624'
+  alias: Jazz Cave - Setpoint gewijzigd
+  triggers:
+  - entity_id: input_number.jazz_cave_thermostaat_setpoint
+    trigger: state
+  actions:
+  - alias: Stop huidige thermostaatregeling
+    action: script.turn_off
+    target:
+      entity_id: script.jazz_cave_thermostaat_v2
+  - alias: Airco uit
+    action: remote.send_command
+    target:
+      entity_id: remote.rm4_mini
+    data:
+      device: 0
+      command: power_off
+  - alias: Even laten bezinken
+    delay:
+      seconds: 5
+  - alias: Start thermostaatregeling opnieuw
+    action: script.turn_on
+    target:
+      entity_id: script.jazz_cave_thermostaat_v2
+  mode: restart
+- id: '1794948965045'
+  alias: Woonkamer - Setpoint gewijzigd
+  triggers:
+  - entity_id: input_number.woonkamerthermostaat_setpoint
+    trigger: state
+  actions:
+  - alias: Stop huidige thermostaatregeling
+    action: script.turn_off
+    target:
+      entity_id: script.woonkamer_thermostaat_v2
+  - alias: Airco uit
+    action: remote.send_command
+    target:
+      entity_id: remote.rm4_mini_woonkamer
+    data:
+      device: 0
+      command: Power_off
+  - alias: Even laten bezinken
+    delay:
+      seconds: 5
+  - alias: Start thermostaatregeling opnieuw
+    action: script.turn_on
+    target:
+      entity_id: script.woonkamer_thermostaat_v2
+  mode: restart
+- id: '1798577152577'
+  alias: Sessy-start laden avond
+  description: Start het nachtelijk laadvenster
+  triggers:
+  - trigger: time
+    at: '22:00:00'
+  conditions:
+  - condition: numeric_state
+    entity_id: sensor.sessy_battery_state_of_charge
+    below: 98
+  actions:
+  - action: script.turn_on
+    metadata: {}
+    target:
+      entity_id: script.sessy_laden_vanuit_automation
+    data: {}
+  mode: single
+- id: '1798577988117'
+  alias: Sessy-NOM ochtend
+  description: Stopt laden indien nog actief, en schakelt over naar NOM
+  triggers:
+  - trigger: time
+    at: 05:00:00
+  actions:
+  - action: script.turn_on
+    target:
+      entity_id: script.sessy_nul_op_de_meter
+    data: {}
+  mode: single
+- id: '1798578693523'
+  alias: Sessy-start laden overdag
+  description: Start het dagelijks laadvenster
+  triggers:
+  - trigger: time
+    at: '10:00:00'
+  conditions:
+  - condition: numeric_state
+    entity_id: sensor.sessy_battery_state_of_charge
+    below: 98
+  actions:
+  - action: script.turn_on
+    metadata: {}
+    target:
+      entity_id: script.sessy_laden_vanuit_automation
+    data: {}
+  mode: single
+- id: '1798578752930'
+  alias: Sessy-NOM middag
+  description: Stopt laden indien nog actief, en schakelt over naar NOM
+  triggers:
+  - trigger: time
+    at: '17:00:00'
+  actions:
+  - action: script.turn_on
+    target:
+      entity_id: script.sessy_nul_op_de_meter
+    data: {}
+  mode: single
+- id: '1798641397608'
+  alias: Sturen op voordeeluren
+  description: Stopt met opladen batterij en auto, en met verwarmen doucheboiler
+  triggers:
+  - trigger: time
+    at:
+    - input_datetime.voordeeluren_start_dag
+    - input_datetime.voordeeluren_start_nacht
+    id: start_voordeel
+  - trigger: time
+    at:
+    - input_datetime.voordeeluren_eind_dag
+    - input_datetime.voordeeluren_eind_nacht
+    id: eind_voordeel
+  - trigger: homeassistant
+    event: start
+    id: ha_start
+  actions:
+  - choose:
+    - conditions:
+      - condition: or
+        conditions:
+        - condition: time
+          after: input_datetime.voordeeluren_start_dag
+          before: input_datetime.voordeeluren_eind_dag
+        - condition: time
+          after: input_datetime.voordeeluren_start_nacht
+          before: input_datetime.voordeeluren_eind_nacht
+      sequence:
+      - action: script.sessy_laden_vanuit_automation
+        data: {}
+    - conditions: []
+      sequence:
+      - action: script.turn_on
+        target:
+          entity_id: script.voordeeluren_eind
+        data: {}
